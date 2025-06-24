@@ -27,9 +27,16 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/assets/dist/all.css",
+              "src/assets/dist/styles.css",
+              "src/assets/src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+              "src/assets/src/chart.js",
+              "src/assets/src/graph.js",
+              "src/assets/src/jquery-3.3.1.min.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -85,9 +92,16 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/assets/dist/all.css",
+              "src/assets/dist/styles.css",
+              "src/assets/src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+              "src/assets/src/chart.js",
+              "src/assets/src/graph.js",
+              "src/assets/src/jquery-3.3.1.min.js"
+            ]
           }
         }
       }
