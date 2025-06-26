@@ -31,7 +31,7 @@ export class CarService {
       params = params.set('model', filters.model);
     }
 
-    return this.http.get<Car[]>(`${this.baseUrl}/available-cars`, { params });
+    return this.http.get<Car[]>(`${this.baseUrl}/available`, { params });
   }
 
 
