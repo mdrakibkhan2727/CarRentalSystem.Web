@@ -35,12 +35,13 @@ export class CarService {
   }
 
 
-  // getCarById(id: string): Observable<Car> {
-  //   return this.http.get<Car>(`${this.apiUrl}/${id}`);
-  // }
+  getCarById(id: string): Observable<Car> {
+    return this.http.get<Car>(`${this.apiUrl}/${id}`);
+  }
 
-  // // Add other methods like getAllCars if needed
-  // getAllCars(): Observable<Car[]> {
-  //   return this.http.get<Car[]>(this.apiUrl);
-  // }
+  // Add other methods like getAllCars if needed
+  getAllCars(): Observable<Car[]> {
+    return this.http.get<Car[]>(this.apiUrl);
+  }
+
 }

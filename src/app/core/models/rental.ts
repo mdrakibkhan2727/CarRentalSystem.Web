@@ -1,13 +1,16 @@
 export interface Rental {
-  id: string; // Guid
-  customerId: string; // Guid
-  carId: string; // Guid
-  startDate: Date; // Or string
-  endDate: Date; // Or string
+  fullName: string;
+  address: string;
+  phone: string;
+  carType: string;
+  carModel: string;
+  startDate: Date;
+  endDate: Date;
 }
 
 // For request body
 export interface CreateRentalDto {
+  id:string;
   customerId: string;
   carId: string;
   startDate: Date;
