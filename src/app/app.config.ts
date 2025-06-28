@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
    {
      provide: SERVER_URL,
-     useValue: 'https://localhost:5001/api/',
+     useValue: 'https://localhost:5001/api/v1/',
    },
     provideHttpClient(withInterceptors([tokenInterceptor])),
     provideZoneChangeDetection({ eventCoalescing: true }),

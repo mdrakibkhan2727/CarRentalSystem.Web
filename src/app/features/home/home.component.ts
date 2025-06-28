@@ -17,6 +17,9 @@ export class HomeComponent {
   private fb = inject(FormBuilder);
   private carService = inject(CarService);
 
+ carModels = ['Toyota Corolla', 'Honda Civic', 'Ford Focus', 'Mazda 3'];
+
+
   filterForm: FormGroup = this.fb.group({
     startDate: [''],
     endDate: [''],
