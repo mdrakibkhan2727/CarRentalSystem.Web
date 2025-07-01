@@ -35,11 +35,12 @@ export class RentalService {
     return this.http.get<Rental>(`${this.apiUrl}/${id}`);
   }
 
-  updateRental(id: string, rentalDto: UpdateRentalDto): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/${id}`, rentalDto);
+  updateRental(id: number, _data: any): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/rentals/registerRental/${id}`, _data);
   }
 
-  cancelRental(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  deleteRental(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/rentals/delete-registerRental/${id}`);
   }
+
 }

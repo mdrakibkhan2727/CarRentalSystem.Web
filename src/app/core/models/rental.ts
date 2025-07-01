@@ -1,4 +1,5 @@
 export interface Rental {
+  id:number;
   fullName: string;
   address: string;
   phone: string;
