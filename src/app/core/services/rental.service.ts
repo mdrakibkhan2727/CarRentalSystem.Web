@@ -20,7 +20,7 @@ export class RentalService {
   getRentals(queryRentalsObject: QueryRentalsObject): Observable<any> {
 
       const params = new HttpParams()
-    .set('fullName', queryRentalsObject.FullName || '')
+    .set('searchTerm', queryRentalsObject.SearchTerm || '')
     .set('sortBy', queryRentalsObject.SortBy || '')
     .set('isDescending', queryRentalsObject.IsDescending.toString())
     .set('pageNumber', queryRentalsObject.PageNumber.toString())

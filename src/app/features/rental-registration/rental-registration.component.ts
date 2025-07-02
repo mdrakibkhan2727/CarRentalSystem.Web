@@ -1,6 +1,6 @@
 import { Component,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup,Validators  } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormsModule, FormGroup,Validators  } from '@angular/forms';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
 import { HeaderComponent } from '../../shared/components/header/header.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
@@ -9,7 +9,7 @@ import { Rental } from '../../core/models/rental';
 import { QueryRentalsObject } from '../../core/helpers/query-rentals-object';
 @Component({
   selector: 'app-rental-registration',
-  imports: [HeaderComponent, FooterComponent, CommonModule, ReactiveFormsModule, SidebarComponent],
+  imports: [HeaderComponent, FooterComponent, CommonModule, ReactiveFormsModule,FormsModule, SidebarComponent],
   templateUrl: './rental-registration.component.html',
   styleUrl: './rental-registration.component.css'
 })
@@ -42,6 +42,11 @@ export class RentalRegistrationComponent {
       startDate: ['', [Validators.required]],
       endDate: ['', [Validators.required]]
   });
+
+  onSearch(): void {
+    this.queryRentalsObject.PageNumber = 1;
+    this.loadRentals();
+  }
 
   getPaginationPages(): number[] {
     const total = this.totalPages;
@@ -81,7 +86,6 @@ export class RentalRegistrationComponent {
         this.rentalRegistrations = response;
         this.totalRentals = response.count;
         this.totalPages = Math.ceil(this.totalRentals / this.queryRentalsObject.PageSize);
-        console.log('Total rentals:', this.totalRentals, 'Total pages:', this.totalPages);
         this.loading = false;
       },
       error: (err) => {
@@ -91,7 +95,7 @@ export class RentalRegistrationComponent {
     });
   }
 
-deleteRental(rental: Rental): void {
+  deleteRental(rental: Rental): void {
   if (!confirm(`Are you sure you want to delete rental for ${rental.fullName}?`)) {
     return;
   }
@@ -110,7 +114,7 @@ deleteRental(rental: Rental): void {
   });
 }
 
-editRental(rental: Rental): void {
+  editRental(rental: Rental): void {
     this.selectedRental = rental;
     this.rentalForm.patchValue({
       fullName: rental.fullName,
