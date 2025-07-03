@@ -1,6 +1,6 @@
 export class QueryRentalsObject {
   constructor(
-    public FullName: string = '',
+    public SearchTerm: string = '',
     public SortBy: string = 'FullName',
     public IsDescending: boolean = true,
     public PageNumber: number = 1,
